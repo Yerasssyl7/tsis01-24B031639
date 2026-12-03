@@ -14,11 +14,13 @@ reviewed by me; status `reviewed` is set only after I have read the final text m
 | education | KBTU, Information Systems, 3rd year | Me | draft | draft | draft |
 | education | Previous school: Bilim-Innovation Lyceum (BIL), Shymkent | Me | draft | draft | draft |
 | subjects | Object-Oriented Programming (course project: WSP-style portal) | Me | draft | draft | draft |
-| subjects | Other completed subjects with one-sentence descriptions (at least 3 more) | Me | **TBD** | **TBD** | **TBD** |
+| subjects | Web Development (course project: KinoTap) | Me | draft | draft | draft |
+| subjects | Databases | Me | draft | draft | draft |
+| subjects | Introduction to Machine Learning | Me | draft | draft | draft |
 | activities | Hobbies: reading books, walking with music | Me | draft | draft | draft |
 | activities | Achievements | Me | **TBD** | **TBD** | **TBD** |
 | activities | Extracurricular activities | Me | **TBD** | **TBD** | **TBD** |
-| projects | KinoTap: movie catalogue website, an early university assignment; described honestly as a learning project | Me | draft | draft | draft |
+| projects | KinoTap: movie catalogue website, Web Development course project; described honestly as a learning project | Me | draft | draft | draft |
 | projects | WSP-style student portal: OOP course project, a student re-creation of the KBTU WSP portal, not affiliated with KBTU | Me | draft | draft | draft |
 | projects | Ortaq: platform for renting items across Kazakhstan, in active development | Me | draft | draft | draft |
 | projects | GitHub links for all three projects (Ortaq: `github.com/Yerasssyl7/Ortaq`; others **TBD**) | Me | n/a | n/a | n/a |
