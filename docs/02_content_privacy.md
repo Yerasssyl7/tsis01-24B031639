@@ -13,12 +13,15 @@ reviewed by me; status `reviewed` is set only after I have read the final text m
 | intro | Name, one-line introduction (3rd-year Information Systems student at KBTU) | Me | draft | draft | draft |
 | education | KBTU, Information Systems, 3rd year | Me | draft | draft | draft |
 | education | Previous school: Bilim-Innovation Lyceum (BIL), Shymkent | Me | draft | draft | draft |
-| subjects | Completed subjects with one-sentence descriptions | Me | **TBD** | **TBD** | **TBD** |
+| subjects | Object-Oriented Programming (course project: WSP-style portal) | Me | draft | draft | draft |
+| subjects | Other completed subjects with one-sentence descriptions (at least 3 more) | Me | **TBD** | **TBD** | **TBD** |
 | activities | Hobbies: reading books, walking with music | Me | draft | draft | draft |
 | activities | Achievements | Me | **TBD** | **TBD** | **TBD** |
 | activities | Extracurricular activities | Me | **TBD** | **TBD** | **TBD** |
-| projects | KinoTap: university project | Me | draft | draft | draft |
-| projects | WSP-style student portal: university project, my own analogue of the KBTU WSP site | Me | draft | draft | draft |
+| projects | KinoTap: movie catalogue website, an early university assignment; described honestly as a learning project | Me | draft | draft | draft |
+| projects | WSP-style student portal: OOP course project, a student re-creation of the KBTU WSP portal, not affiliated with KBTU | Me | draft | draft | draft |
+| projects | Ortaq: platform for renting items across Kazakhstan, in active development | Me | draft | draft | draft |
+| projects | GitHub links for all three projects (Ortaq: `github.com/Yerasssyl7/Ortaq`; others **TBD**) | Me | n/a | n/a | n/a |
 | plans | Goal: work in the IT industry | Me | draft | draft | draft |
 | contact | KBTU corporate e-mail, GitHub profile link | Me | draft | draft | draft |
 | privacy | Short privacy statement | Me | draft | draft | draft |
@@ -69,7 +72,7 @@ No certificates, diplomas or third-party photos are published.
 | Copyright | Using a movie poster in KinoTap screenshots or the KBTU logo | Medium | Screenshots without copyrighted posters; no KBTU logo; every reused asset listed in `LICENSES.md` |
 | False claims | AI-generated text inventing achievements, skills or job titles | High | Only facts from this document are used; generated biography text is replaced or verified line by line |
 | Bias in generated text | AI translation using unnatural or stereotyped phrasing, especially in Kazakh | Medium | I review all three languages myself; Kazakh text is read by a native speaker during user testing |
-| Misleading project description | Calling the WSP analogue an official KBTU product | Medium | Describe it explicitly as a student project that imitates the WSP portal, not affiliated with KBTU |
+| Misleading project description | Calling the WSP analogue an official KBTU product, or presenting KinoTap or the unfinished Ortaq as complete products | Medium | Describe it explicitly as a student project that imitates the WSP portal, not affiliated with KBTU |
 | Account security | Hosting, GitHub or e-mail accounts compromised; credentials committed | Low | Strong unique passwords and 2FA on GitHub; no credentials in the repository; FTP password kept only in the password manager |
 
 ## Contact method
