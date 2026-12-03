@@ -23,7 +23,7 @@ reviewed by me; status `reviewed` is set only after I have read the final text m
 | projects | KinoTap: movie catalogue website, Web Development course project; described honestly as a learning project | Me | draft | draft | draft |
 | projects | WSP-style student portal: OOP course project, a student re-creation of the KBTU WSP portal, not affiliated with KBTU | Me | draft | draft | draft |
 | projects | Ortaq: platform for renting items across Kazakhstan, in active development | Me | draft | draft | draft |
-| projects | GitHub links for all three projects (Ortaq: `github.com/Yerasssyl7/Ortaq`; others **TBD**) | Me | n/a | n/a | n/a |
+| projects | GitHub links: KinoTap `https://github.com/Yerasssyl7/Web-Dev-Project`, WSP analogue `https://github.com/Yerasssyl7/OOP-project`, Ortaq `https://github.com/Yerasssyl7/Ortaq` (each checked for secrets before linking) | Me | n/a | n/a | n/a |
 | plans | Goal: work in the IT industry | Me | draft | draft | draft |
 | contact | KBTU corporate e-mail, GitHub profile link | Me | draft | draft | draft |
 | privacy | Short privacy statement | Me | draft | draft | draft |
