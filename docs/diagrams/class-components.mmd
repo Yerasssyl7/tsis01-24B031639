@@ -1,0 +1,74 @@
+%% Class / component diagram of the front-end (T3).
+%% Static site: no server code, no database.
+classDiagram
+    direction LR
+
+    class index_html {
+        <<page>>
+        header with nav, lang buttons, menu button
+        eight sections with data-section
+        footer
+    }
+    class notfound_html {
+        <<page>>
+        trilingual 404 message
+        link to home
+    }
+    class styles_css {
+        <<stylesheet>>
+        CSS custom properties for colours and spacing
+        mobile-first layout, breakpoint 768px
+        prefers-reduced-motion rules
+    }
+    class I18n {
+        <<module i18n.js>>
+        +SUPPORTED: kk, ru, en
+        +DEFAULT: kk
+        +dict: object
+        +t(lang, key) string
+    }
+    class LanguageSwitcher {
+        <<module app.js>>
+        -current: string
+        +init()
+        +detectInitial() string
+        +setLanguage(code)
+        -applyText()
+        -applyMeta()
+        -save(code)
+    }
+    class MobileMenu {
+        <<module app.js>>
+        -open: bool
+        +toggle()
+        +closeOnNavigate()
+    }
+    class ContactForm {
+        <<module app.js>>
+        +validate() bool
+        +showError(field, key)
+        +submit() opens mailto
+    }
+    class RevealAnimation {
+        <<module app.js>>
+        +observe(sections)
+        disabled if reduced motion
+    }
+    class Storage {
+        <<browser localStorage>>
+        lang
+    }
+    class MailClient {
+        <<external>>
+    }
+
+    index_html ..> styles_css : link
+    index_html ..> LanguageSwitcher : script defer
+    notfound_html ..> styles_css
+    notfound_html ..> LanguageSwitcher
+    LanguageSwitcher --> I18n : reads
+    LanguageSwitcher --> Storage : saves choice
+    ContactForm --> I18n : error messages
+    ContactForm ..> MailClient : mailto link
+    MobileMenu --> index_html : toggles nav
+    RevealAnimation --> index_html : observes sections
