@@ -1,0 +1,209 @@
+/*
+ * app.js — site behaviour, no libraries.
+ * Modules: LanguageSwitcher, MobileMenu, ContactForm, RevealAnimation.
+ */
+
+/* LanguageSwitcher: applies translations from I18N to the page. */
+class LanguageSwitcher {
+  constructor() {
+    this.buttons = Array.from(document.querySelectorAll("[data-lang]"));
+  }
+
+  init() {
+    this.setLanguage(this.detectLanguage());
+  }
+
+  detectLanguage() {
+    let saved = null;
+    try {
+      saved = localStorage.getItem("lang");
+    } catch (e) {
+      saved = null;
+    }
+    if (saved && I18N[saved]) return saved;
+    const browser = (navigator.language || "kk").toLowerCase();
+    if (I18N[browser]) return browser;
+    const primary = browser.split("-")[0];
+    if (I18N[primary]) return primary;
+    return "kk";
+  }
+
+  setLanguage(code) {
+    if (!I18N[code]) code = "kk";
+    const dict = I18N[code];
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (typeof dict[key] === "string") el.textContent = dict[key];
+    });
+
+    document.querySelectorAll("[data-i18n-attr]").forEach((el) => {
+      el.getAttribute("data-i18n-attr").split(",").forEach((pair) => {
+        const [attr, key] = pair.split(":").map((s) => s.trim());
+        if (attr && key && typeof dict[key] === "string") {
+          el.setAttribute(attr, dict[key]);
+        }
+      });
+    });
+
+    document.documentElement.lang = code;
+    document.title = dict["meta.title"];
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) metaDescription.setAttribute("content", dict["meta.description"]);
+
+    this.buttons.forEach((btn) => {
+      btn.setAttribute("aria-pressed", btn.dataset.lang === code ? "true" : "false");
+    });
+
+    try {
+      localStorage.setItem("lang", code);
+    } catch (e) {
+      /* localStorage unavailable: language just won't persist */
+    }
+  }
+}
+
+/* MobileMenu: below 768px the nav toggles through the menu button. */
+class MobileMenu {
+  constructor() {
+    this.button = document.querySelector('[data-testid="menu"]');
+    this.nav = document.getElementById("site-nav");
+    this.mediaQuery = window.matchMedia("(min-width: 768px)");
+  }
+
+  init() {
+    if (!this.button || !this.nav) return;
+
+    this.button.addEventListener("click", () => {
+      this.isOpen() ? this.close() : this.open();
+    });
+
+    this.nav.addEventListener("click", (event) => {
+      if (event.target.closest("a")) this.close();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && this.isOpen()) this.close();
+    });
+
+    this.mediaQuery.addEventListener("change", () => {
+      this.close();
+    });
+  }
+
+  isOpen() {
+    return this.nav.classList.contains("open");
+  }
+
+  open() {
+    this.nav.classList.add("open");
+    this.button.setAttribute("aria-expanded", "true");
+  }
+
+  close() {
+    this.nav.classList.remove("open");
+    this.button.setAttribute("aria-expanded", "false");
+  }
+}
+
+/* ContactForm: validates locally and opens the user's mail client. */
+class ContactForm {
+  constructor() {
+    this.form = document.getElementById("contact-form");
+    this.emailAddress = "ye_amanbek@kbtu.kz";
+  }
+
+  init() {
+    if (!this.form) return;
+    this.form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (this.validate()) {
+        const data = new FormData(this.form);
+        const subject = `${I18N[document.documentElement.lang]["form.message"]}: ${data.get("name")}`;
+        const body = `${data.get("name")}\n${data.get("email") || ""}\n\n${data.get("message")}`;
+        const url = `mailto:${this.emailAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        window.location.href = url;
+      }
+    });
+  }
+
+  validate() {
+    const dict = I18N[document.documentElement.lang] || I18N.kk;
+    const nameField = this.form.elements.name;
+    const emailField = this.form.elements.email;
+    const messageField = this.form.elements.message;
+
+    const errors = [
+      {
+        field: nameField,
+        valid: nameField.value.trim().length > 0,
+        message: dict["form.errorName"]
+      },
+      {
+        field: emailField,
+        valid: emailField.value.trim() === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.value.trim()),
+        message: dict["form.errorEmail"]
+      },
+      {
+        field: messageField,
+        valid: messageField.value.trim().length >= 10,
+        message: dict["form.errorMessage"]
+      }
+    ];
+
+    let firstInvalid = null;
+    errors.forEach(({ field, valid, message }) => {
+      const errorEl = document.getElementById(`${field.id}-error`);
+      if (valid) {
+        field.removeAttribute("aria-invalid");
+        if (errorEl) {
+          errorEl.hidden = true;
+          errorEl.textContent = "";
+        }
+      } else {
+        field.setAttribute("aria-invalid", "true");
+        if (errorEl) {
+          errorEl.textContent = message;
+          errorEl.hidden = false;
+        }
+        if (!firstInvalid) firstInvalid = field;
+      }
+    });
+
+    if (firstInvalid) {
+      firstInvalid.focus();
+      return false;
+    }
+    return true;
+  }
+}
+
+/* RevealAnimation: sections fade in; disabled for reduced-motion users. */
+class RevealAnimation {
+  init() {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const sections = document.querySelectorAll("main > section");
+
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) return;
+
+    sections.forEach((section) => section.classList.add("reveal"));
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("revealed");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    sections.forEach((section) => observer.observe(section));
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  new LanguageSwitcher().init();
+  new MobileMenu().init();
+  new ContactForm().init();
+  new RevealAnimation().init();
+});
