@@ -29,9 +29,9 @@
         </ul>
       </nav>
       <div class="lang-switch" role="group" aria-label="Тілді таңдау" data-i18n-attr="aria-label:langAria">
-        <button type="button" data-testid="lang-kk" data-lang="kk" aria-pressed="true">KK</button>
-        <button type="button" data-testid="lang-ru" data-lang="ru" aria-pressed="false">RU</button>
-        <button type="button" data-testid="lang-en" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-testid="lang-kk" data-lang="kk" lang="kk" aria-label="Қазақша" aria-pressed="true">KK</button>
+        <button type="button" data-testid="lang-ru" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
+        <button type="button" data-testid="lang-en" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
       </div>
       <button type="button" class="menu-button" data-testid="menu" aria-expanded="false" aria-controls="site-nav">
         <span class="menu-icon" aria-hidden="true"></span>
@@ -177,11 +177,11 @@
           <form id="contact-form" novalidate>
             <div class="form-field">
               <label for="cf-name" data-i18n="form.name">Атыңыз</label>
-              <input type="text" id="cf-name" name="name" autocomplete="name" required
+              <input type="text" id="cf-name" name="name" autocomplete="name" maxlength="100" required
                 data-i18n-attr="placeholder:form.namePlaceholder"
                 placeholder="Атыңызды жазыңыз"
                 aria-describedby="cf-name-error">
-              <p class="form-error" id="cf-name-error" role="alert" hidden></p>
+              <p class="form-error" id="cf-name-error" hidden></p>
             </div>
             <div class="form-field">
               <label for="cf-email" data-i18n="form.email">Электрондық пошта (міндетті емес)</label>
@@ -189,15 +189,15 @@
                 data-i18n-attr="placeholder:form.emailPlaceholder"
                 placeholder="Сіздің поштаңыз"
                 aria-describedby="cf-email-error">
-              <p class="form-error" id="cf-email-error" role="alert" hidden></p>
+              <p class="form-error" id="cf-email-error" hidden></p>
             </div>
             <div class="form-field">
               <label for="cf-message" data-i18n="form.message">Хабарлама</label>
-              <textarea id="cf-message" name="message" rows="5" required
+              <textarea id="cf-message" name="message" rows="5" maxlength="1500" required
                 data-i18n-attr="placeholder:form.messagePlaceholder"
                 placeholder="Не айтқыңыз келеді?"
                 aria-describedby="cf-message-error"></textarea>
-              <p class="form-error" id="cf-message-error" role="alert" hidden></p>
+              <p class="form-error" id="cf-message-error" hidden></p>
             </div>
             <button type="submit" class="button-primary" data-i18n="form.submit">Хабарлама жіберу</button>
           </form>

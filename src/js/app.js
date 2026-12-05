@@ -3,6 +3,14 @@
  * Modules: LanguageSwitcher, MobileMenu, ContactForm, RevealAnimation.
  */
 
+/* Returns the text for key in the page's current language, falling back to Kazakh. */
+function t(key) {
+  const dict = I18N[document.documentElement.lang] || I18N.kk;
+  if (typeof dict[key] === "string") return dict[key];
+  console.warn(`i18n: missing key "${key}"`);
+  return typeof I18N.kk[key] === "string" ? I18N.kk[key] : key;
+}
+
 /* LanguageSwitcher: applies translations from I18N to the page. */
 class LanguageSwitcher {
   constructor() {
@@ -11,7 +19,7 @@ class LanguageSwitcher {
 
   init() {
     this.buttons.forEach((btn) => {
-      btn.addEventListener("click", () => this.setLanguage(btn.dataset.lang));
+      btn.addEventListener("click", () => this.setLanguage(btn.dataset.lang, true));
     });
     this.setLanguage(this.detectLanguage());
   }
@@ -31,9 +39,10 @@ class LanguageSwitcher {
     return "kk";
   }
 
-  setLanguage(code) {
+  /* persist is true only when the visitor pressed a language button (FR-14). */
+  setLanguage(code, persist = false) {
     if (!I18N[code]) code = "kk";
-    const dict = I18N[code];
+    document.documentElement.lang = code;
 
     // Texts have different lengths in each language, so the layout above the
     // visitor reflows. Remember the section at the top of the screen and keep
@@ -42,16 +51,13 @@ class LanguageSwitcher {
     const anchorOffset = anchor ? anchor.getBoundingClientRect().top : 0;
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const key = el.getAttribute("data-i18n");
-      if (typeof dict[key] === "string") el.textContent = dict[key];
+      el.textContent = t(el.getAttribute("data-i18n"));
     });
 
     document.querySelectorAll("[data-i18n-attr]").forEach((el) => {
       el.getAttribute("data-i18n-attr").split(",").forEach((pair) => {
         const [attr, key] = pair.split(":").map((s) => s.trim());
-        if (attr && key && typeof dict[key] === "string") {
-          el.setAttribute(attr, dict[key]);
-        }
+        if (attr && key) el.setAttribute(attr, t(key));
       });
     });
 
@@ -61,10 +67,9 @@ class LanguageSwitcher {
     const titleKey = prefix ? `${prefix}Title` : "meta.title";
     const descriptionKey = prefix ? `${prefix}Description` : "meta.description";
 
-    document.documentElement.lang = code;
-    document.title = dict[titleKey];
+    document.title = t(titleKey);
     const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) metaDescription.setAttribute("content", dict[descriptionKey]);
+    if (metaDescription) metaDescription.setAttribute("content", t(descriptionKey));
 
     this.buttons.forEach((btn) => {
       btn.setAttribute("aria-pressed", btn.dataset.lang === code ? "true" : "false");
@@ -74,6 +79,7 @@ class LanguageSwitcher {
       window.scrollBy(0, anchor.getBoundingClientRect().top - anchorOffset);
     }
 
+    if (!persist) return;
     try {
       localStorage.setItem("lang", code);
     } catch (e) {
@@ -113,11 +119,17 @@ class MobileMenu {
     });
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && this.isOpen()) this.close();
+      if (event.key === "Escape" && this.isOpen()) {
+        const focusWasInMenu = this.nav.contains(document.activeElement);
+        this.close();
+        if (focusWasInMenu) this.button.focus();
+      }
     });
 
     this.mediaQuery.addEventListener("change", () => {
+      const focusWasInMenu = this.nav.contains(document.activeElement);
       this.close();
+      if (focusWasInMenu) this.button.focus();
     });
   }
 
@@ -141,9 +153,8 @@ class MobileMenu {
   updateLabel(key) {
     const label = this.button.querySelector("[data-i18n]");
     if (!label) return;
-    const dict = I18N[document.documentElement.lang] || I18N.kk;
     label.setAttribute("data-i18n", key);
-    label.textContent = dict[key];
+    label.textContent = t(key);
   }
 }
 
@@ -160,7 +171,7 @@ class ContactForm {
       event.preventDefault();
       if (this.validate()) {
         const data = new FormData(this.form);
-        const subject = `${I18N[document.documentElement.lang]["form.message"]}: ${data.get("name")}`;
+        const subject = `${t("form.subject")}: ${data.get("name")}`;
         const body = `${data.get("name")}\n${data.get("email") || ""}\n\n${data.get("message")}`;
         const url = `mailto:${this.emailAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         window.location.href = url;
@@ -169,7 +180,6 @@ class ContactForm {
   }
 
   validate() {
-    const dict = I18N[document.documentElement.lang] || I18N.kk;
     const nameField = this.form.elements.name;
     const emailField = this.form.elements.email;
     const messageField = this.form.elements.message;
@@ -178,33 +188,36 @@ class ContactForm {
       {
         field: nameField,
         valid: nameField.value.trim().length > 0,
-        message: dict["form.errorName"]
+        key: "form.errorName"
       },
       {
         field: emailField,
         valid: emailField.value.trim() === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.value.trim()),
-        message: dict["form.errorEmail"]
+        key: "form.errorEmail"
       },
       {
         field: messageField,
         valid: messageField.value.trim().length >= 10,
-        message: dict["form.errorMessage"]
+        key: "form.errorMessage"
       }
     ];
 
     let firstInvalid = null;
-    errors.forEach(({ field, valid, message }) => {
+    errors.forEach(({ field, valid, key }) => {
       const errorEl = document.getElementById(`${field.id}-error`);
       if (valid) {
         field.removeAttribute("aria-invalid");
         if (errorEl) {
           errorEl.hidden = true;
+          errorEl.removeAttribute("data-i18n");
           errorEl.textContent = "";
         }
       } else {
         field.setAttribute("aria-invalid", "true");
         if (errorEl) {
-          errorEl.textContent = message;
+          // data-i18n lets setLanguage re-translate a visible error (review R-01).
+          errorEl.setAttribute("data-i18n", key);
+          errorEl.textContent = t(key);
           errorEl.hidden = false;
         }
         if (!firstInvalid) firstInvalid = field;

@@ -1,6 +1,7 @@
 /*
  * i18n.js — all translations for the site (Kazakh, Russian, English).
- * Every key exists in all three languages; missing keys fall back to Kazakh.
+ * Every key exists in all three languages (checked by tools/check_site.py);
+ * app.js t() falls back to Kazakh and logs a warning if a key is missing.
  */
 const I18N = {
   kk: {
@@ -76,6 +77,7 @@ const I18N = {
     "form.errorName": "Атыңызды жазыңыз.",
     "form.errorEmail": "Пошта мекенжайы дұрыс емес.",
     "form.errorMessage": "Хабарлама кемінде 10 таңбадан тұруы керек.",
+    "form.subject": "Сайттан хабарлама",
     "privacy.title": "Құпиялық",
     "privacy.text": "Бұл сайт ешқандай жеке деректі жинамайды, cookie файлдарын және бақылау жүйелерін қолданмайды. Тек таңдалған тіл браузердің localStorage жадында сақталады. Байланыс формасының деректері сайт арқылы жіберілмейді.",
     "footer.copy": "© 2026 Аманбек Ерасыл",
@@ -158,6 +160,7 @@ const I18N = {
     "form.errorName": "Пожалуйста, введите ваше имя.",
     "form.errorEmail": "Некорректный адрес электронной почты.",
     "form.errorMessage": "Пожалуйста, введите сообщение (минимум 10 символов).",
+    "form.subject": "Сообщение с сайта",
     "privacy.title": "Конфиденциальность",
     "privacy.text": "Этот сайт не собирает персональные данные, не использует cookie и системы отслеживания. В localStorage браузера сохраняется только выбранный язык. Данные контактной формы сайтом никуда не отправляются.",
     "footer.copy": "© 2026 Аманбек Ерасыл",
@@ -240,6 +243,7 @@ const I18N = {
     "form.errorName": "Please enter your name.",
     "form.errorEmail": "Please enter a valid e-mail address.",
     "form.errorMessage": "Please enter a message (at least 10 characters).",
+    "form.subject": "Message from website",
     "privacy.title": "Privacy",
     "privacy.text": "This site collects no personal data and uses no cookies or trackers. Only the chosen language is stored in the browser's localStorage. Contact form data is not sent anywhere by the site.",
     "footer.copy": "© 2026 Amanbek Yerassyl",
