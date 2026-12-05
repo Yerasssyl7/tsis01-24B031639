@@ -5,7 +5,7 @@
   "site_url": "https://",
   "repo_url": "https://github.com/Yerasssyl7/tsis01-24B031639",
   "release_tag": "v1.0",
-  "vibe_platform": "",
+  "vibe_platform": "Bolt.new (first version); Claude Code for fixes, tests and review",
   "vibe_project_url": "",
   "languages": [
     "kk",
@@ -13,5 +13,10 @@
     "en"
   ],
   "has_auth": false,
-  "known_limitations": []
+  "known_limitations": [
+    "Contact form opens the visitor's mail app (mailto); nothing is sent if no mail app is configured",
+    "HSTS not enabled until HTTPS on the free host is verified",
+    "Tested in Chromium on Windows; Firefox, Edge and real phones pending",
+    "Linked KinoTap repository still contains a development database and key (documented as D-08)"
+  ]
 }

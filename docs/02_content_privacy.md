@@ -23,7 +23,7 @@ reviewed by me; status `reviewed` is set only after I have read the final text m
 | projects | KinoTap: movie catalogue website, Web Development course project; described honestly as a learning project | Me | draft | draft | draft |
 | projects | WSP-style student portal: OOP course project, a student re-creation of the KBTU WSP portal, not affiliated with KBTU | Me | draft | draft | draft |
 | projects | Ortaq: platform for renting items across Kazakhstan, in active development | Me | draft | draft | draft |
-| projects | GitHub links: KinoTap `https://github.com/Yerasssyl7/Web-Dev-Project`, WSP analogue `https://github.com/Yerasssyl7/OOP-project`, Ortaq `https://github.com/Yerasssyl7/Ortaq` (each checked for secrets before linking) | Me | n/a | n/a | n/a |
+| projects | GitHub links: KinoTap `https://github.com/Yerasssyl7/Web-Dev-Project`, WSP analogue `https://github.com/Yerasssyl7/OOP-project`, Ortaq `https://github.com/Yerasssyl7/Ortaq` (scanned for secrets on 2026-12-05: KinoTap contains a committed SQLite database and a Django development key, see `docs/04_testing.md` D-08; the other two are clean) | Me | n/a | n/a | n/a |
 | plans | Goal: work in the IT industry | Me | draft | draft | draft |
 | contact | KBTU corporate e-mail, GitHub profile link | Me | draft | draft | draft |
 | privacy | Short privacy statement | Me | draft | draft | draft |
@@ -49,9 +49,9 @@ No certificates, diplomas or third-party photos are published.
 | Previous school and city | public | Required content; city only, no address |
 | Hobbies | public | Required content, low risk |
 | Project names and short descriptions | public | Required content |
-| Project source links | public only if repository contains no secrets or other students' work | Checked before linking |
+| Project source links | public only if repository contains no secrets or other students' work | Scanned 2026-12-05 (T-20). KinoTap failed: owner must clean it (D-08). |
 | KBTU corporate e-mail | public | Professional contact, tied to the university |
-| Personal Gmail address | omitted | Not needed on the site; reduces spam and links to private accounts |
+| Personal Gmail address | omitted from the site | Not needed; but it appears in this repository's commit metadata, see `docs/04_testing.md` D-07 |
 | Phone number | omitted | Forbidden by the assignment |
 | Home address | omitted | Forbidden by the assignment |
 | Grades, GPA, transcripts | omitted | Forbidden by the assignment |

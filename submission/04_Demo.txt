@@ -1,4 +1,18 @@
-URL: https://
-Commit: v1.0
-Test credentials: see submission form / not required
+URL: https:// (TODO: live InfinityFree URL)
+Commit: v1.0 (TODO: 40-character SHA from `git rev-parse v1.0`)
+Test credentials: not required (the site has no login)
 Known limitations:
+- Contact form opens the visitor's own mail app (mailto:); nothing is sent by the site.
+- HSTS is not enabled until HTTPS on the free host is verified.
+- Tested in Chromium on Windows 11; Firefox, Edge and real phones are still pending.
+- The linked KinoTap repository still contains a development database and Django key (docs/04_testing.md, D-08).
+
+Demo path (2 minutes):
+1. Open the URL on a phone: Kazakh by default (or the browser language).
+2. Press RU, then EN: all text, the tab title and <html lang> change; the page does not jump.
+3. Open the menu, tap "Projects": menu closes, page scrolls to the projects.
+4. Open a project on GitHub (new tab, HTTPS).
+5. Submit the empty contact form: errors appear in the current language; switch language, errors follow.
+6. Fill the form and send: the mail app opens with the message.
+7. Reload: the chosen language is kept.
+8. Open /no-such-page: translated 404 page.

@@ -26,6 +26,9 @@ python -I tools/check_site.py src
 
 # Build 01_Report.pdf and 03_AI_Evidence.pdf from the Markdown sources
 python -I tools/build_pdfs.py
+
+# Build 05_presentation.pptx (numbers are read from docs/tests.csv)
+python -I tools/build_pptx.py
 ```
 
 ## Conventions

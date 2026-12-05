@@ -57,7 +57,7 @@ through the File Manager or FTP. Steps and evidence: `docs/06_deployment.md`.
 | `docs/evidence/` | Initial prompt, first Bolt.new output, test logs, screenshots |
 | `ai/` | Recorded AI exchanges |
 | `submission/` | Final submission files |
-| `tools/` | Scripts used to check the site and build the PDFs |
+| `tools/` | Scripts that check the site and build the PDFs and the presentation |
 
 > This repository is public. Never commit passwords, tokens, test logins or private data.
 > Every hosting platform and public URL used in this project must work over HTTPS.
