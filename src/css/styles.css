@@ -307,14 +307,6 @@ a:hover {
   font-weight: 600;
 }
 
-.lang-switch-intro {
-  margin-top: var(--space-2);
-}
-
-.lang-switch-intro button {
-  min-height: 44px;
-}
-
 /* Timeline */
 
 .timeline {

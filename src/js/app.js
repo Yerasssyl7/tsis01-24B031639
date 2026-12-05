@@ -10,6 +10,9 @@ class LanguageSwitcher {
   }
 
   init() {
+    this.buttons.forEach((btn) => {
+      btn.addEventListener("click", () => this.setLanguage(btn.dataset.lang));
+    });
     this.setLanguage(this.detectLanguage());
   }
 
@@ -46,10 +49,16 @@ class LanguageSwitcher {
       });
     });
 
+    // Pages other than the home page (e.g. 404.html) declare their own title keys
+    // with <body data-meta-prefix="notfound.meta">.
+    const prefix = document.body.dataset.metaPrefix;
+    const titleKey = prefix ? `${prefix}Title` : "meta.title";
+    const descriptionKey = prefix ? `${prefix}Description` : "meta.description";
+
     document.documentElement.lang = code;
-    document.title = dict["meta.title"];
+    document.title = dict[titleKey];
     const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) metaDescription.setAttribute("content", dict["meta.description"]);
+    if (metaDescription) metaDescription.setAttribute("content", dict[descriptionKey]);
 
     this.buttons.forEach((btn) => {
       btn.setAttribute("aria-pressed", btn.dataset.lang === code ? "true" : "false");
@@ -98,11 +107,22 @@ class MobileMenu {
   open() {
     this.nav.classList.add("open");
     this.button.setAttribute("aria-expanded", "true");
+    this.updateLabel("menu.close");
   }
 
   close() {
     this.nav.classList.remove("open");
     this.button.setAttribute("aria-expanded", "false");
+    this.updateLabel("menu.open");
+  }
+
+  /* Keeps the hidden button text ("Open menu" / "Close menu") in the current language. */
+  updateLabel(key) {
+    const label = this.button.querySelector("[data-i18n]");
+    if (!label) return;
+    const dict = I18N[document.documentElement.lang] || I18N.kk;
+    label.setAttribute("data-i18n", key);
+    label.textContent = dict[key];
   }
 }
 
