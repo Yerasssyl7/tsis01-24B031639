@@ -35,6 +35,12 @@ class LanguageSwitcher {
     if (!I18N[code]) code = "kk";
     const dict = I18N[code];
 
+    // Texts have different lengths in each language, so the layout above the
+    // visitor reflows. Remember the section at the top of the screen and keep
+    // it in the same place after the swap (AC-02).
+    const anchor = this.findTopSection();
+    const anchorOffset = anchor ? anchor.getBoundingClientRect().top : 0;
+
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
       if (typeof dict[key] === "string") el.textContent = dict[key];
@@ -64,11 +70,26 @@ class LanguageSwitcher {
       btn.setAttribute("aria-pressed", btn.dataset.lang === code ? "true" : "false");
     });
 
+    if (anchor) {
+      window.scrollBy(0, anchor.getBoundingClientRect().top - anchorOffset);
+    }
+
     try {
       localStorage.setItem("lang", code);
     } catch (e) {
       /* localStorage unavailable: language just won't persist */
     }
+  }
+
+  /* Returns the last section whose top is at or above the middle of the viewport. */
+  findTopSection() {
+    if (window.scrollY === 0) return null;
+    const sections = Array.from(document.querySelectorAll("main section"));
+    let current = null;
+    sections.forEach((section) => {
+      if (section.getBoundingClientRect().top <= window.innerHeight / 2) current = section;
+    });
+    return current;
   }
 }
 
