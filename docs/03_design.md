@@ -6,9 +6,15 @@ Status: draft for Checkpoint #02 (design approval).
 
 | Artifact | File |
 | --- | --- |
-| Sitemap | [`diagrams/sitemap.mmd`](diagrams/sitemap.mmd) |
+| Sitemap | [`diagrams/sitemap.mmd`](diagrams/sitemap.mmd) (source), [`diagrams/sitemap.svg`](diagrams/sitemap.svg) (picture) |
 | Desktop wireframe (1280 px) | [`diagrams/wireframe-desktop.svg`](diagrams/wireframe-desktop.svg) |
 | Mobile wireframe (375 px, menu closed and open) | [`diagrams/wireframe-mobile.svg`](diagrams/wireframe-mobile.svg) |
+
+![Sitemap: one page with eight sections, 404 page and external links](diagrams/sitemap.svg)
+
+![Desktop wireframe, 1280 px](diagrams/wireframe-desktop.svg)
+
+![Mobile wireframe, 375 px, menu closed and open](diagrams/wireframe-mobile.svg)
 
 The site is one main page (`index.html`) with eight anchored sections, plus a trilingual
 `404.html`. Section order follows how a reader gets to know a person: who I am → where I study →
@@ -18,13 +24,18 @@ how my data is handled.
 ## UML diagrams
 
 All diagram sources are editable text (Mermaid `.mmd`, PlantUML `.puml`) and render on GitHub
-(Mermaid) or at plantuml.com (PlantUML).
+(Mermaid) or at plantuml.com (PlantUML). The pictures below (`.svg`) are drawn from the same content
+by `python -I tools/build_diagrams.py`, so the report shows them without any online renderer.
 
 | Diagram | Type | File | Requirements covered |
 | --- | --- | --- | --- |
 | Use cases of visitors and owner | Use-case | [`diagrams/use-case.puml`](diagrams/use-case.puml) | FR-01…FR-15 |
 | Switching the language | Sequence | [`diagrams/sequence-language-switch.mmd`](diagrams/sequence-language-switch.mmd) | FR-03, FR-04, FR-14 |
 | Front-end structure | Class / component | [`diagrams/class-components.mmd`](diagrams/class-components.mmd) | NFR-05 |
+
+![Sequence diagram: the visitor switches the language](diagrams/sequence-language-switch.svg)
+
+![Class / component diagram of the front-end](diagrams/class-components.svg)
 
 ## Architecture and page structure
 

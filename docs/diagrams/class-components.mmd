@@ -22,36 +22,36 @@ classDiagram
     }
     class I18n {
         <<module i18n.js>>
-        +SUPPORTED: kk, ru, en
-        +DEFAULT: kk
-        +dict: object
-        +t(lang, key) string
+        +I18N: kk, ru, en dictionaries
+        +81 keys per language
+    }
+    class Translate {
+        <<function t in app.js>>
+        +t(key) string
+        falls back to kk, warns in console
     }
     class LanguageSwitcher {
         <<module app.js>>
-        -current: string
         +init()
-        +detectInitial() string
-        +setLanguage(code)
-        -applyText()
-        -applyMeta()
-        -save(code)
+        +detectLanguage() string
+        +setLanguage(code, persist)
+        +findTopSection() section
     }
     class MobileMenu {
         <<module app.js>>
-        -open: bool
-        +toggle()
-        +closeOnNavigate()
+        +init()
+        +open()
+        +close() returns focus
+        +updateLabel(key)
     }
     class ContactForm {
         <<module app.js>>
+        +init() builds mailto link
         +validate() bool
-        +showError(field, key)
-        +submit() opens mailto
     }
     class RevealAnimation {
         <<module app.js>>
-        +observe(sections)
+        +init()
         disabled if reduced motion
     }
     class Storage {
@@ -66,9 +66,11 @@ classDiagram
     index_html ..> LanguageSwitcher : script defer
     notfound_html ..> styles_css
     notfound_html ..> LanguageSwitcher
-    LanguageSwitcher --> I18n : reads
-    LanguageSwitcher --> Storage : saves choice
-    ContactForm --> I18n : error messages
+    LanguageSwitcher --> Translate : texts
+    Translate --> I18n : reads
+    LanguageSwitcher --> Storage : saves chosen language
+    ContactForm --> Translate : error messages
+    MobileMenu --> Translate : button label
     ContactForm ..> MailClient : mailto link
     MobileMenu --> index_html : toggles nav
     RevealAnimation --> index_html : observes sections

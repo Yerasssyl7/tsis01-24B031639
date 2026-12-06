@@ -3,6 +3,29 @@
 All test runs are listed in `docs/tests.csv` (28 runs, 23 PASS, 5 FAIL). Details and raw numbers:
 `docs/evidence/test-run-2026-12-05.md`. Every acceptance criterion AC-01…AC-12 is covered at least once.
 
+## Requirements traceability
+
+Every acceptance criterion, the story and requirement it comes from, the tests that checked it and the final result.
+Generated from `docs/requirements.csv` and `docs/tests.csv`.
+
+| AC | User story | Requirement | Design / code | Tests (result) | Final |
+| --- | --- | --- | --- | --- | --- |
+| AC-01 | US-01 | FR-03 | `app.js` LanguageSwitcher, `i18n.js` | T-01 FAIL, T-02 PASS, T-28 PASS | PASS |
+| AC-02 | US-01 | FR-03 | `app.js` findTopSection | T-03 FAIL, T-04 PASS | PASS |
+| AC-03 | US-02 | FR-04 | `app.js` setLanguage (lang, title) | T-05 PASS | PASS |
+| AC-04 | US-03 | FR-05 | `index.html` #education | T-06 PASS | PASS |
+| AC-05 | US-04 | FR-08 | `index.html` #subjects | T-07 PASS | PASS |
+| AC-06 | US-04 | FR-08 | `index.html` #projects | T-08 PASS | PASS |
+| AC-07 | US-05 | FR-10 | `styles.css` mobile-first, 768 px | T-09 PASS | PASS |
+| AC-08 | US-05 | FR-10 | `app.js` MobileMenu | T-10 PASS, T-23 PASS | PASS |
+| AC-09 | US-06 | FR-11 | `index.html` #contact | T-11 PASS | PASS |
+| AC-10 | US-07 | FR-13 | `app.js` ContactForm.validate | T-12 PASS, T-13 PASS, T-22 PASS | PASS |
+| AC-11 | US-07 | FR-13 | `app.js` ContactForm mailto | T-27 PASS | PASS (URL level; real mail client: T-34 pending) |
+| AC-12 | US-08 | FR-14 | `app.js` detectLanguage, localStorage | T-14 PASS, T-25 PASS | PASS |
+
+FAIL results are kept: each was fixed and retested (T-01→T-02, T-03→T-04). Checks on the deployed
+site (T-29…T-31, T-33) are listed under *Pending* and will be added after launch.
+
 ## Automated checks
 
 | Check | Command | Result (2026-12-05) |

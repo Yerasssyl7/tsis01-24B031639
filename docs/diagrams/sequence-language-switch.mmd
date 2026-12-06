@@ -8,7 +8,8 @@ sequenceDiagram
     participant S as localStorage
 
     V->>B: click RU
-    B->>LS: setLanguage("ru")
+    B->>LS: setLanguage("ru", persist = true)
+    LS->>DOM: remember section at top of screen
     LS->>D: get("ru")
     alt language exists
         D-->>LS: translations
@@ -16,10 +17,11 @@ sequenceDiagram
         LS->>DOM: replace placeholder / aria-label / alt
         LS->>DOM: html.lang = "ru", document.title, meta description
         LS->>DOM: mark RU button aria-pressed="true"
-        LS->>S: save "lang" = "ru"
+        LS->>DOM: scroll back so the remembered section stays in place
+        LS->>S: save "lang" = "ru" (only after a button click)
         Note over LS,S: wrapped in try/catch, site still works<br/>if storage is blocked
         DOM-->>V: page in Russian, same scroll position
     else unknown code
         D-->>LS: undefined
-        LS->>DOM: keep current language
+        LS->>DOM: fall back to Kazakh (kk)
     end

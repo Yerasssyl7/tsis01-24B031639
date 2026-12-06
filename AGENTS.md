@@ -27,7 +27,10 @@ python -I tools/check_site.py src
 # Browser checks in headless Edge or Chrome (needs the local server above)
 node tools/edge_test.mjs "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" docs/evidence
 
-# Build 01_Report.pdf and 03_AI_Evidence.pdf from the Markdown sources
+# Redraw the diagram pictures (docs/diagrams/*.svg) after changing a diagram
+python -I tools/build_diagrams.py
+
+# Build 01_Report.pdf and 03_AI_Evidence.pdf from the Markdown sources (diagram pictures are embedded)
 python -I tools/build_pdfs.py
 
 # Build 05_presentation.pptx (numbers are read from docs/tests.csv)
