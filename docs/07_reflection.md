@@ -21,7 +21,7 @@ not back up.
 
 ## What I verified
 
-I recorded 27 test runs in `docs/tests.csv`, including the five that failed. Two failures were in the
+I recorded 28 test runs in `docs/tests.csv`, including the five that failed. Two failures were in the
 site (the page jumped 48 px when the language changed, and an accessibility label pointed to a missing
 element) and were fixed and retested. Two were security findings outside the site code: my personal
 Gmail address is visible in the commit metadata of this public repository, and my KinoTap course
@@ -39,7 +39,7 @@ feature is broken, so every claim needs a test I can point to.
 
 ## Remaining limitations
 
-- The site is tested in Chromium on Windows only; Firefox, Edge and real phones are still to do.
+- The site is tested in Chromium and Edge on Windows only; Firefox and real phones are still to do.
 - No test with another person has happened yet.
 - The contact form depends on the visitor having a mail app.
 - The Gmail address in the commit history and the KinoTap secrets still need my decision and action.

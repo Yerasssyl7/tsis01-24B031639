@@ -1,0 +1,106 @@
+{
+ "browser": "Edg/158.0.4370.61",
+ "results": [
+  {
+   "name": "switch to ru",
+   "ok": true,
+   "detail": {
+    "lang": "ru",
+    "title": "Аманбек Ерасыл — студент информационных систем",
+    "total": 66,
+    "bad": 0
+   }
+  },
+  {
+   "name": "switch to en",
+   "ok": true,
+   "detail": {
+    "lang": "en",
+    "title": "Amanbek Yerassyl — Information Systems student",
+    "total": 66,
+    "bad": 0
+   }
+  },
+  {
+   "name": "switch to kk",
+   "ok": true,
+   "detail": {
+    "lang": "kk",
+    "title": "Аманбек Ерасыл — ақпараттық жүйелер студенті",
+    "total": 66,
+    "bad": 0
+   }
+  },
+  {
+   "name": "scroll drift on switch EN->RU at #projects",
+   "ok": true,
+   "detail": "0 px"
+  },
+  {
+   "name": "form errors shown and re-translated",
+   "ok": true,
+   "detail": {
+    "ru": [
+     "Пожалуйста, введите ваше имя.",
+     "Пожалуйста, введите сообщение (минимум 10 символов)."
+    ],
+    "en": [
+     "Please enter your name.",
+     "Please enter a message (at least 10 characters)."
+    ],
+    "focus": "cf-name"
+   }
+  },
+  {
+   "name": "mailto URL built and encoded",
+   "ok": true,
+   "detail": "mailto:ye_amanbek@kbtu.kz?subject=Message%20from%20website%3A%20Edge%20Test&body=Edge%20Test%0A%0A%0AMessage%20from%20Edge%20%26%20co%3D1"
+  },
+  {
+   "name": "language remembered after reload",
+   "ok": true,
+   "detail": {
+    "lang": "en",
+    "title": "Amanbek Yerassyl — Information Systems student"
+   }
+  },
+  {
+   "name": "375 px: no horizontal scroll, menu button visible",
+   "ok": true,
+   "detail": {
+    "sw": 375,
+    "iw": 375,
+    "menuVisible": true,
+    "menuSize": [
+     44,
+     44
+    ]
+   }
+  },
+  {
+   "name": "375 px: menu opens, link scrolls and closes it",
+   "ok": true,
+   "detail": {
+    "opened": true,
+    "closed": true,
+    "expanded": "false",
+    "hash": "#projects",
+    "top": 65
+   }
+  },
+  {
+   "name": "404 page translated and styled",
+   "ok": true,
+   "detail": {
+    "title": "Page not found — Amanbek Yerassyl",
+    "lang": "en",
+    "css": true
+   }
+  },
+  {
+   "name": "no console errors or warnings",
+   "ok": true,
+   "detail": []
+  }
+ ]
+}

@@ -24,6 +24,9 @@ python -m http.server 8765 --directory src
 # Static checks: markers, translation keys, http:// URLs, alt text
 python -I tools/check_site.py src
 
+# Browser checks in headless Edge or Chrome (needs the local server above)
+node tools/edge_test.mjs "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" docs/evidence
+
 # Build 01_Report.pdf and 03_AI_Evidence.pdf from the Markdown sources
 python -I tools/build_pdfs.py
 

@@ -48,12 +48,12 @@ Live screenshots: _pending_.
 | Check | How | Result |
 | --- | --- | --- |
 | HTTPS without warnings | open the URL | _pending_ |
-| `http://` → `https://` (301, no loop) | `curl -I http://…` | _pending_ (T-29) |
-| Unknown page → translated 404 | open `/no-such-page` | _pending_ (T-29) |
-| Security headers applied | `curl -I https://…` | _pending_ (T-30) |
-| kk / ru / en, Kazakh letters correct | switch languages | _pending_ (T-28) |
-| 375 px, no horizontal scroll, menu works | real phone | _pending_ (T-28) |
-| Lighthouse accessibility ≥ 90 | Chrome DevTools | _pending_ (T-32) |
+| `http://` → `https://` (301, no loop) | `curl -I http://…` | _pending_ (T-30) |
+| Unknown page → translated 404 | open `/no-such-page` | _pending_ (T-30) |
+| Security headers applied | `curl -I https://…` | _pending_ (T-31) |
+| kk / ru / en, Kazakh letters correct | switch languages | _pending_ (T-29) |
+| 375 px, no horizontal scroll, menu works | real phone | _pending_ (T-29) |
+| Lighthouse accessibility ≥ 90 | Chrome DevTools | _pending_ (T-33) |
 
 ## Hosting limitations
 

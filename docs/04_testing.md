@@ -1,6 +1,6 @@
 # Testing, security and quality
 
-All test runs are listed in `docs/tests.csv` (27 runs, 22 PASS, 5 FAIL). Details and raw numbers:
+All test runs are listed in `docs/tests.csv` (28 runs, 23 PASS, 5 FAIL). Details and raw numbers:
 `docs/evidence/test-run-2026-12-05.md`. Every acceptance criterion AC-01…AC-12 is covered at least once.
 
 ## Automated checks
@@ -10,6 +10,7 @@ All test runs are listed in `docs/tests.csv` (27 runs, 22 PASS, 5 FAIL). Details
 | Static site checks: i18n key parity, Kazakh letters, charset, viewport, title, description, one `data-testid` of each kind, all 8 `data-section`, `alt` on images, no `http://` assets, `rel="noopener"`, referenced files exist, no phone/Gmail/secret patterns | `python -I tools/check_site.py src` | 46/46 PASS |
 | JavaScript syntax | `node --check src/js/app.js` | OK |
 | Browser checks (scripted in the console of the built-in Chromium browser): language switching, scroll drift, form validation, mailto URL, 375 px overflow, menu, focus, contrast | see the test log | T-02…T-27 |
+| Second browser: headless Microsoft Edge 158 driven over the DevTools protocol, 11 checks | `node tools/edge_test.mjs <msedge.exe> docs/evidence` | 11/11 PASS (T-28), `docs/evidence/edge-test-2026-12-06.json` |
 
 `tools/check_site.py` has no dependencies so anyone can run it; it exits with code 1 on failure.
 
@@ -50,7 +51,7 @@ changed. Only a session that really happens will be written here.
   enabled until HTTPS on the host is verified (review R-02).
 - **Security headers:** `X-Content-Type-Options: nosniff`, `Referrer-Policy`, a strict
   `Content-Security-Policy` (`default-src 'self'`, `frame-ancestors 'none'`). The site has no inline
-  scripts or styles, so the CSP costs nothing. Whether the free host applies them: pending (T-30).
+  scripts or styles, so the CSP costs nothing. Whether the free host applies them: pending (T-31).
 - **Input validation:** the only input is the contact form. Name required (max 100), e-mail optional
   but must look like an address, message 10–1500 characters. Errors are shown next to the field in
   the current language, with `aria-invalid` and focus. Values are only put into a `mailto:` URL with
@@ -74,9 +75,9 @@ changed. Only a session that really happens will be written here.
 
 | ID | Test | Why pending |
 | --- | --- | --- |
-| T-28 | Live site in 3 languages, Kazakh letters, 375 px on a real phone | Site not deployed yet |
-| T-29 | `http://` → `https://` redirect and `/missing-page` → 404 on the host | Needs the live host |
-| T-30 | Response headers on the host (`curl -I`) | Needs the live host |
-| T-31 | Firefox and Edge | Not installed / not run yet |
-| T-32 | Lighthouse accessibility ≥ 90 (NFR-02) | Run on the live URL |
-| T-33 | Manual test with another person, including a real mail client (AC-11) | Not done yet |
+| T-29 | Live site in 3 languages, Kazakh letters, 375 px on a real phone | Site not deployed yet |
+| T-30 | `http://` → `https://` redirect and `/missing-page` → 404 on the host | Needs the live host |
+| T-31 | Response headers on the host (`curl -I`) | Needs the live host |
+| T-32 | Firefox, Safari | Not installed on the test computer (Edge passed, T-28) |
+| T-33 | Lighthouse accessibility ≥ 90 (NFR-02) | Run on the live URL |
+| T-34 | Manual test with another person, including a real mail client (AC-11) | Not done yet |
