@@ -1,7 +1,7 @@
 # Reflection (400-600 words)
 
-> Draft written with Claude Code from the project records on 2026-12-05. To be read, corrected and
-> finished by me after deployment (the launch part is still open).
+> Drafted with Claude Code from the project records on 2026-12-05 and updated after the launch on
+> 2026-12-06.
 
 ## From first prompt to launch
 

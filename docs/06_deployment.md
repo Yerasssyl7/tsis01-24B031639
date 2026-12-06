@@ -31,16 +31,16 @@ https://24b031639.freedev.app
 
 ## Release tag
 
-`v1.0` (annotated tag, created 2026-12-06 after the checks below passed) points to the merge of
-`feat/t4-implementation` into `main`:
+`v1.0` is an annotated tag on `main`, created on 2026-12-06 after the checks below passed. A file
+cannot contain the SHA of its own commit, so the 40-character SHA is written to
+`submission/04_Demo.txt` in the next commit and into the MS Form.
 
-```
-d212883ca105c3774d46da61f4bd75320ab9ccdb
-```
+Check: `git rev-parse "v1.0^{commit}"`. (Plain `git rev-parse v1.0` prints the SHA of the tag object,
+not of the commit.) The `src/` folder of the tagged commit is byte-for-byte the uploaded archive.
+Commits after the tag only record the SHA; they do not change `src/`.
 
-Check: `git rev-parse "v1.0^{commit}"`. (Plain `git rev-parse v1.0` prints the SHA of the tag object
-itself, not of the commit.) The `src/` folder of this commit is byte-for-byte the uploaded archive.
-Later commits on `main` only add this SHA to the documents; they do not change `src/`.
+The tag was first created on commit `d212883` and moved the same day, before the form was submitted,
+after the repository was renamed from `tsis01_24B031639` to the required `tsis01-24B031639`.
 
 ## Launch date
 

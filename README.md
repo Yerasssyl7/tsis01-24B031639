@@ -13,7 +13,7 @@ vibe-coding workflow for the KBTU Software Engineering course, TSIS #01.
 ## Links
 
 - Website: https://24b031639.freedev.app
-- Repository: https://github.com/Yerasssyl7/tsis01_24B031639
+- Repository: https://github.com/Yerasssyl7/tsis01-24B031639
 - Vibe-coding platform: Bolt.new (first version), then Claude Code for fixes and documentation
 - Release tag: `v1.0`
 

@@ -1,5 +1,5 @@
 URL: https://24b031639.freedev.app
-Commit: d212883ca105c3774d46da61f4bd75320ab9ccdb (tag v1.0)
+Commit: v1.0
 Test credentials: not required (the site has no login)
 Known limitations:
 - Contact form opens the visitor's own mail app (mailto:); nothing is sent by the site.

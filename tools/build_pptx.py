@@ -120,7 +120,7 @@ s.circle(0.9, 1.2, 1.3, TEAL, "AY", size=30)
 s.text(0.9, 2.9, 11.5, 1.2, ["Trilingual personal website"], size=44, bold=True, color=WHITE, font=FONT_HEAD)
 s.text(0.9, 4.1, 11.5, 0.6, ["TSIS #01 · Software Engineering · KBTU"], size=20, color="A7D7D2")
 s.text(0.9, 5.4, 11.5, 1.0, ["Amanbek Yerassyl · 24B031639 · Information Systems, 3rd year",
-                             "github.com/Yerasssyl7/tsis01_24B031639"], size=16, color="D1E7E4")
+                             "github.com/Yerasssyl7/tsis01-24B031639"], size=16, color="D1E7E4")
 slides.append(s)
 
 # 2 Scope
