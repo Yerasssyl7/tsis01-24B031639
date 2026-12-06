@@ -1,0 +1,21 @@
+%% Sitemap: one main page with anchored sections, plus a 404 page.
+%% Language is a view state (kk | ru | en), not a separate URL.
+flowchart TD
+    root["https://&lt;subdomain&gt;/ <br/> index.html"]
+    root --> intro["#intro <br/> name, short introduction"]
+    root --> education["#education <br/> KBTU, Information Systems, BIL Shymkent"]
+    root --> subjects["#subjects <br/> Web Dev, OOP, Databases, Intro to ML"]
+    root --> activities["#activities <br/> hobbies, AutoCAD experience"]
+    root --> projects["#projects <br/> KinoTap, WSP analogue, Ortaq"]
+    root --> plans["#plans <br/> career in IT"]
+    root --> contact["#contact <br/> KBTU e-mail, GitHub, contact form"]
+    root --> privacy["#privacy <br/> privacy statement"]
+    projects -. external HTTPS .-> gh1["github.com/Yerasssyl7/Web-Dev-Project"]
+    projects -. external HTTPS .-> gh2["github.com/Yerasssyl7/OOP-project"]
+    projects -. external HTTPS .-> gh3["github.com/Yerasssyl7/Ortaq"]
+    contact -. mailto .-> mail["Visitor's mail client"]
+    notfound["404.html <br/> trilingual 'page not found' + link home"] --> root
+
+    lang{{"Language switcher on every page <br/> lang-kk | lang-ru | lang-en"}}
+    lang -.-> root
+    lang -.-> notfound

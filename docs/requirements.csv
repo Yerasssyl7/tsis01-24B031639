@@ -1,1 +1,45 @@
 id,type,parent,text,priority,iteration
+FR-01,FR,,Home page shows a short introduction and a clearly visible language selector,high,1
+FR-02,FR,,"Content is organised in blocks marked data-section: intro, education, subjects, activities, projects, plans, contact, privacy",high,1
+FR-03,FR,,Visitor can switch language (kk/ru/en) on every main page using buttons data-testid lang-kk/lang-ru/lang-en,high,1
+FR-04,FR,,"Switching language updates <html lang>, the page <title> and the meta description",high,1
+FR-05,FR,,"Education section presents KBTU, my major and my previous high school",high,1
+FR-06,FR,,Subjects section lists completed subjects with accurate short descriptions,high,1
+FR-07,FR,,"Activities section presents hobbies, achievements and extracurricular activities",high,1
+FR-08,FR,,Projects section shows evidence of skills with links only where safe to publish,high,1
+FR-09,FR,,Plans section describes future study and career plans,high,1
+FR-10,FR,,On screens narrower than 768 px navigation collapses into a menu opened by a button data-testid menu,high,1
+FR-11,FR,,Contact section offers a contact e-mail and professional profile links without phone number or address,high,1
+FR-12,FR,,Privacy section contains a short statement on what personal data is and is not published,high,1
+FR-13,FR,,Contact form validates name and message and shows validation messages in the selected language,medium,2
+FR-14,FR,,The site remembers the selected language between visits,medium,2
+FR-15,FR,,Sections appear with subtle animations that are disabled when prefers-reduced-motion is set,low,2
+NFR-01,NFR,,"Responsiveness: layout works from 375 px to 1920 px wide with no horizontal scrolling at 375 px",high,1
+NFR-02,NFR,,"Accessibility: every image has alt text, all controls are keyboard-operable with visible focus, text contrast meets WCAG 2.1 AA, Lighthouse accessibility score >= 90",high,2
+NFR-03,NFR,,Usability: any section is reachable within 2 clicks or taps from any page and the language selector is visible without scrolling,high,2
+NFR-04,NFR,,"Security: site served only over HTTPS, no http:// assets, no secrets or credentials in the repository or its history",high,1
+NFR-05,NFR,,"Maintainability: semantic HTML, one CSS file, translations stored separately from markup, no unused code or dependencies",medium,1
+NFR-06,NFR,,"Performance: Lighthouse mobile performance score >= 85 and total page weight under 1.5 MB",medium,2
+NFR-07,NFR,,"Privacy: no phone number, home address, grades, documents or third-party trackers are published",high,1
+NFR-08,NFR,,Encoding: all pages declare UTF-8 and Kazakh-specific letters (ә ғ қ ң ө ұ ү һ і) render correctly on the hosted site,high,1
+NFR-09,NFR,,"Compatibility: site works in current Chrome, Firefox and Edge on desktop and in Chrome or Safari on a phone",medium,2
+US-01,US,FR-03,"As a Russian-speaking visitor, I want to switch the site to Russian from any page so that I can read everything in my language",high,1
+US-02,US,FR-04,"As a Kazakh-speaking visitor, I want the page to be fully in Kazakh, including its title, so that the browser and screen readers treat it as Kazakh",high,1
+US-03,US,FR-05,"As a recruiter, I want to see my university, major and previous school quickly so that I can judge my background",high,1
+US-04,US,FR-08,"As a teacher, I want to see completed subjects and projects with honest descriptions so that I can assess my skills",high,1
+US-05,US,FR-10,"As a phone user, I want a compact menu so that I can reach every section on a small screen",high,1
+US-06,US,FR-11,"As a potential collaborator, I want a clear way to contact the author so that I can get in touch without needing private data",high,1
+US-07,US,FR-13,"As a visitor filling the contact form, I want clear error messages in my language so that I can correct mistakes",medium,2
+US-08,US,FR-14,"As a returning visitor, I want the site to open in the language I chose last time so that I do not have to switch again",medium,2
+AC-01,AC,US-01,"Given the home page in English, When I press RU, Then all visible text, navigation labels and buttons are in Russian",high,1
+AC-02,AC,US-01,"Given I am scrolled to the projects section, When I switch language, Then I stay on the same section and the menu remains usable",high,1
+AC-03,AC,US-02,"Given any page, When I press KK, Then <html lang> equals kk and the <title> is in Kazakh",high,1
+AC-04,AC,US-03,"Given the education section, When it is displayed in any language, Then it names KBTU, my major and my previous high school",high,1
+AC-05,AC,US-04,"Given the subjects section, When it is displayed, Then at least 4 completed subjects each have a one-sentence description",high,1
+AC-06,AC,US-04,"Given the projects section, When I click a project link, Then it opens an HTTPS page that loads without errors",high,1
+AC-07,AC,US-05,"Given a 375 px wide screen, When I open the site, Then there is no horizontal scrolling and the menu button is visible",high,1
+AC-08,AC,US-05,"Given a 375 px wide screen, When I tap the menu button and choose a section, Then the page scrolls to that section and the menu closes",high,1
+AC-09,AC,US-06,"Given the contact section, When it is displayed, Then it shows an e-mail and at least one professional link and no phone number or address",high,1
+AC-10,AC,US-07,"Given the contact form, When I submit it with an empty message, Then an error appears next to the field in the current language and nothing is sent",medium,2
+AC-11,AC,US-07,"Given the contact form with valid input, When I submit it, Then my mail client opens with the message pre-filled",medium,2
+AC-12,AC,US-08,"Given I selected KK and closed the tab, When I open the site again, Then it is displayed in Kazakh",medium,2

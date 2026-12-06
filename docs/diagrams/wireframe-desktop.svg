@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1180" width="1280" height="1180" font-family="Arial, sans-serif" font-size="14">
+  <title>Low-fidelity wireframe, desktop 1280 px</title>
+  <rect width="1280" height="1180" fill="#ffffff"/>
+  <g fill="none" stroke="#555" stroke-width="2">
+    <!-- header -->
+    <rect x="20" y="20" width="1240" height="64"/>
+    <circle cx="62" cy="52" r="20"/>
+    <rect x="1080" y="36" width="50" height="32"/><rect x="1136" y="36" width="50" height="32"/><rect x="1192" y="36" width="50" height="32"/>
+    <!-- intro -->
+    <rect x="20" y="104" width="1240" height="200"/>
+    <circle cx="180" cy="204" r="70"/>
+    <!-- education + subjects -->
+    <rect x="20" y="324" width="610" height="180"/>
+    <rect x="650" y="324" width="610" height="180"/>
+    <!-- subjects cards -->
+    <rect x="670" y="364" width="280" height="56"/><rect x="960" y="364" width="280" height="56"/>
+    <rect x="670" y="430" width="280" height="56"/><rect x="960" y="430" width="280" height="56"/>
+    <!-- activities -->
+    <rect x="20" y="524" width="1240" height="110"/>
+    <!-- projects -->
+    <rect x="20" y="654" width="1240" height="190"/>
+    <rect x="40" y="694" width="390" height="130"/><rect x="445" y="694" width="390" height="130"/><rect x="850" y="694" width="390" height="130"/>
+    <!-- plans -->
+    <rect x="20" y="864" width="1240" height="80"/>
+    <!-- contact + form -->
+    <rect x="20" y="964" width="610" height="150"/>
+    <rect x="650" y="964" width="610" height="150"/>
+    <rect x="670" y="994" width="570" height="26"/><rect x="670" y="1028" width="570" height="40"/><rect x="1120" y="1076" width="120" height="28"/>
+    <!-- privacy footer -->
+    <rect x="20" y="1124" width="1240" height="40"/>
+  </g>
+  <g fill="#333">
+    <text x="50" y="57">AY</text>
+    <text x="110" y="57">Intro · Education · Subjects · Activities · Projects · Plans · Contact</text>
+    <text x="1094" y="57">KK</text><text x="1150" y="57">RU</text><text x="1206" y="57">EN</text>
+    <text x="960" y="99" font-size="12" fill="#888">language buttons: data-testid lang-kk / lang-ru / lang-en</text>
+    <text x="270" y="170" font-size="22">Amanbek Yerassyl</text>
+    <text x="270" y="200">3rd-year Information Systems student, KBTU</text>
+    <text x="270" y="226">Short introduction paragraph (2–3 lines)</text>
+    <text x="270" y="256" fill="#888">data-section="intro"</text>
+    <text x="155" y="208">AY</text>
+    <text x="40" y="350" font-size="18">Education</text>
+    <text x="40" y="380">KBTU — Information Systems, 3rd year</text>
+    <text x="40" y="405">Bilim-Innovation Lyceum, Shymkent</text>
+    <text x="40" y="490" fill="#888">data-section="education"</text>
+    <text x="670" y="350" font-size="18">Completed subjects</text>
+    <text x="680" y="396">Web Development</text><text x="970" y="396">Object-Oriented Programming</text>
+    <text x="680" y="462">Databases</text><text x="970" y="462">Intro to Machine Learning</text>
+    <text x="40" y="550" font-size="18">Hobbies and activities</text>
+    <text x="40" y="580">Reading · Walks with music · AutoCAD experience</text>
+    <text x="40" y="620" fill="#888">data-section="activities"</text>
+    <text x="40" y="680" font-size="18">Projects</text>
+    <text x="60" y="724">KinoTap</text><text x="60" y="748" font-size="12">Web Dev course · movie catalogue</text><text x="60" y="806" font-size="12">[GitHub →]</text>
+    <text x="465" y="724">WSP analogue</text><text x="465" y="748" font-size="12">OOP course project</text><text x="465" y="806" font-size="12">[GitHub →]</text>
+    <text x="870" y="724">Ortaq</text><text x="870" y="748" font-size="12">Item rental across Kazakhstan · in progress</text><text x="870" y="806" font-size="12">[GitHub →]</text>
+    <text x="40" y="894" font-size="18">Plans</text>
+    <text x="40" y="922">Career in the IT industry</text>
+    <text x="40" y="990" font-size="18">Contact</text>
+    <text x="40" y="1020">ye_amanbek@kbtu.kz</text><text x="40" y="1046">GitHub: Yerasssyl7</text>
+    <text x="680" y="1012" font-size="12">Name</text><text x="680" y="1052" font-size="12">Message</text><text x="1148" y="1095" font-size="12">Send</text>
+    <text x="40" y="1150" font-size="12">Privacy: no personal data collected · only the chosen language is stored in your browser</text>
+  </g>
+</svg>
