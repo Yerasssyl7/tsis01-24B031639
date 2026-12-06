@@ -19,7 +19,7 @@ reviewed by me; status `reviewed` is set only after I have read the final text m
 | subjects | Introduction to Machine Learning | Me | draft | draft | draft |
 | activities | Hobbies: reading books, walking with music | Me | draft | draft | draft |
 | activities | Extra skill: past personal experience with AutoCAD (stated as experience, not as certification) | Me | draft | draft | draft |
-| activities | Achievements and extracurricular activities: none to report beyond the projects; the section says so instead of inventing items | Me | n/a | n/a | n/a |
+| activities | Achievements and extracurricular activities: I took part in hackathons but chose not to list them; the section shows only hobbies and skills, nothing is invented | Me | n/a | n/a | n/a |
 | projects | KinoTap: movie catalogue website, Web Development course project; described honestly as a learning project | Me | draft | draft | draft |
 | projects | WSP-style student portal: OOP course project, a student re-creation of the KBTU WSP portal, not affiliated with KBTU | Me | draft | draft | draft |
 | projects | Ortaq: platform for renting items across Kazakhstan, in active development | Me | draft | draft | draft |
