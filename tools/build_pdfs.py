@@ -171,7 +171,7 @@ def csv_table(path):
 def build(title, subtitle, files, extra_csv, target):
     body = [f'<section class="cover"><h1>{html.escape(title)}</h1><p>{html.escape(subtitle)}</p>'
             '<p>Amanbek Yerassyl · 24B031639 · KBTU, Software Engineering</p>'
-            '<p>https://github.com/Yerasssyl7/tsis01-24B031639</p></section>']
+            '<p>https://github.com/Yerasssyl7/tsis01_24B031639</p></section>']
     for f in files:
         md = (ROOT / f).read_text(encoding="utf-8")
         body.append(f'<section class="doc"><div class="src">{html.escape(f)}</div>{md_to_html(md, (ROOT / f).parent)}</section>')

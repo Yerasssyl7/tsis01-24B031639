@@ -2,8 +2,8 @@
   "student_id": "24B031639",
   "full_name": "Amanbek Yerassyl",
   "group": "Thu, 14 - 17",
-  "site_url": "https://",
-  "repo_url": "https://github.com/Yerasssyl7/tsis01-24B031639",
+  "site_url": "https://24b031639.freedev.app",
+  "repo_url": "https://github.com/Yerasssyl7/tsis01_24B031639",
   "release_tag": "v1.0",
   "vibe_platform": "Bolt.new (first version); Claude Code for fixes, tests and review",
   "vibe_project_url": "",
@@ -16,7 +16,8 @@
   "known_limitations": [
     "Contact form opens the visitor's mail app (mailto); nothing is sent if no mail app is configured",
     "HSTS not enabled until HTTPS on the free host is verified",
-    "Tested in Chromium and Edge on Windows; Firefox and real phones pending",
+    "Tested in Chromium and Edge on Windows, live site checked in Chromium; Firefox and real phones pending",
+    "Free host shows a JavaScript bot check to clients without JavaScript (curl, link checkers)",
     "Linked KinoTap repository still contains a development database and key (documented as D-08)"
   ]
 }

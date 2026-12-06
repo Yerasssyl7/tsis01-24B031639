@@ -1,7 +1,7 @@
 # Deployment and launch
 
-> Status on 2026-12-05: the site is **not deployed yet**. This file describes the prepared deployment
-> and lists what will be checked. Sections marked _pending_ are filled in only after it really happens.
+> Status on 2026-12-06: the site is **live** at https://24b031639.freedev.app. Deployed and checked on
+> 2026-12-06. Items still marked _pending_ have not happened yet.
 
 ## Hosting platforms (all must use HTTPS)
 
@@ -14,19 +14,20 @@ There is no back end, database or API, so nothing else is hosted.
 
 **Deployment steps**
 
-1. Create the hosting account and a free subdomain (suggested `24b031639.freedev.app`). Done by the
-   owner; the AI agent does not create accounts or enter passwords.
-2. Issue the free SSL certificate and wait until `https://` opens without a warning. This must be done
-   **before** uploading `.htaccess`, because `.htaccess` forces HTTPS.
-3. File Manager → `htdocs` → delete the default page → upload the contents of `src/` (`index.html`,
-   `404.html`, `.htaccess`, `favicon.svg`, `css/`, `js/`) directly into `htdocs`.
-4. Run the checks below and fill in this file.
+1. Create the hosting account and the free subdomain `24b031639.freedev.app` (done by the owner on
+   2026-12-06; the AI agent does not create accounts or enter passwords).
+2. SSL: the panel answered that free subdomains "no longer support custom SSL certificates" and are
+   covered by the host's system-wide certificate, so no certificate was requested. HTTPS worked at once.
+3. File Manager → `htdocs` → deleted the two default files → "Zip & Extract" of
+   `tsis01-site-upload.zip` (built from `src/`). Sizes in the File Manager matched the local files
+   (`index.html` 14 034 B, `404.html` 3 322 B, `.htaccess` 588 B).
+4. Ran the checks below in the browser and filled in this file.
 
 The upload archive is built from `src/` only; documents, tools and evidence are never uploaded.
 
 ## Public URL
 
-_Pending._
+https://24b031639.freedev.app
 
 ## Release tag
 
@@ -35,30 +36,34 @@ SHA (`git rev-parse v1.0`) goes into the MS Form.
 
 ## Launch date
 
-_Pending._
+2026-12-06
 
 ## Screenshots
 
 Local screenshots (before deployment): `docs/evidence/local-desktop-en.jpg`,
 `docs/evidence/local-mobile-375-kk.jpg`, `docs/evidence/local-mobile-375-menu-open.jpg`.
-Live screenshots: _pending_.
+Live screenshots: `docs/evidence/live-desktop-kk.jpg`, `docs/evidence/live-mobile-375-menu-plans.jpg`,
+`docs/evidence/live-404.jpg`. Raw results: `docs/evidence/live-check-2026-12-06.md`.
 
 ## Checks on hosted site
 
 | Check | How | Result |
 | --- | --- | --- |
-| HTTPS without warnings | open the URL | _pending_ |
-| `http://` → `https://` (301, no loop) | `curl -I http://…` | _pending_ (T-30) |
-| Unknown page → translated 404 | open `/no-such-page` | _pending_ (T-30) |
-| Security headers applied | `curl -I https://…` | _pending_ (T-31) |
-| kk / ru / en, Kazakh letters correct | switch languages | _pending_ (T-29) |
-| 375 px, no horizontal scroll, menu works | real phone | _pending_ (T-29) |
-| Lighthouse accessibility ≥ 90 | Chrome DevTools | _pending_ (T-33) |
+| HTTPS without warnings | open the URL | PASS (host's system-wide certificate) |
+| `http://` → `https://`, no loop | open `http://…` in a browser | PASS: ends on `https://` (T-30). Status code not read: `curl` gets the bot check |
+| Unknown page → translated 404 | open `/missing-page` | PASS: status 404, Kazakh 404 page (T-30) |
+| Security headers applied | `fetch()` in the page | PASS: CSP, nosniff, Referrer-Policy, UTF-8 (T-31) |
+| kk / ru / en, Kazakh letters correct | switch languages | PASS (T-29) |
+| 375 px, no horizontal scroll, menu works | browser viewport 375×812 | PASS (T-35); real phone: _pending_ (T-34) |
+| Lighthouse accessibility ≥ 90 | Chrome DevTools / PageSpeed Insights | _pending_ (T-33) |
 
 ## Hosting limitations
 
 - InfinityFree restricts PHP `mail()` on free accounts, so the contact form uses `mailto:` (C-08).
 - Free subdomain only; the site may show slow first loads or short downtime (RK-04).
-- Whether `mod_headers` is active on the free plan is unknown; the headers are wrapped in
-  `<IfModule>` so the site works either way.
-- The free plan injects nothing into static HTML as far as known; to be confirmed on the live site.
+- `mod_headers` is active: the security headers from `.htaccess` are sent (T-31).
+- **Bot check:** on the first visit the host sends a small JavaScript page that sets a cookie and
+  reloads with `?i=1`. Browsers pass it without the visitor noticing; `curl`, link checkers and other
+  clients without JavaScript receive no site content. An automatic checker may therefore fail on the
+  live URL; the same files are in `src/` of the repository.
+- SSL is the host's shared certificate for its free domains; a custom certificate is not available.

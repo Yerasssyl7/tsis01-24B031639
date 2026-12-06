@@ -43,7 +43,8 @@ feature is broken, so every claim needs a test I can point to.
 - No test with another person has happened yet.
 - The contact form depends on the visitor having a mail app.
 - The Gmail address in the commit history and the KinoTap secrets still need my decision and action.
-- _To add after launch: anything that behaved differently on InfinityFree._
+- On InfinityFree the free subdomain gets the host's own certificate (no custom SSL), and the host
+  shows a JavaScript bot check to clients like `curl`, so the live checks had to run in a browser.
 
 ## Next improvement
 

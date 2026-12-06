@@ -120,7 +120,7 @@ s.circle(0.9, 1.2, 1.3, TEAL, "AY", size=30)
 s.text(0.9, 2.9, 11.5, 1.2, ["Trilingual personal website"], size=44, bold=True, color=WHITE, font=FONT_HEAD)
 s.text(0.9, 4.1, 11.5, 0.6, ["TSIS #01 · Software Engineering · KBTU"], size=20, color="A7D7D2")
 s.text(0.9, 5.4, 11.5, 1.0, ["Amanbek Yerassyl · 24B031639 · Information Systems, 3rd year",
-                             "github.com/Yerasssyl7/tsis01-24B031639"], size=16, color="D1E7E4")
+                             "github.com/Yerasssyl7/tsis01_24B031639"], size=16, color="D1E7E4")
 slides.append(s)
 
 # 2 Scope
@@ -195,7 +195,7 @@ s.text(0.6, 4.4, 12.1, 2.4, [
     "Page jumped 48 px on language switch → section anchoring → 0 px in 9 cases",
     "375 px phone: no horizontal scroll, menu closes after a tap, 44 px buttons",
     "Contrast ≥ 6.75 : 1 for text; form errors in the current language",
-    "Pending: live host, other browsers, a test with another person",
+    "Live: https://24b031639.freedev.app (checked 2026-12-06). Pending: other browsers, a test with another person",
 ], size=16, bullets=True, space=8)
 slides.append(s)
 

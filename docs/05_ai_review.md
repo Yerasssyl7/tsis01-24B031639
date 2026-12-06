@@ -29,7 +29,7 @@ findings, and give 6–12 findings. The exact prompt and full response are in `a
 | ID | Suggestion | Decision | Reason | Evidence (commit, file, test) |
 | --- | --- | --- | --- | --- |
 | R-01 | Form error messages stay in the old language after a language switch; give visible errors a `data-i18n` key | Accepted | Real gap against AC-10 and AC-01, reproduced in the browser before fixing | `4cd3415`, `src/js/app.js` `validate()`; T-22 |
-| R-02 | Add HSTS, nosniff, Referrer-Policy, CSP and charset in `.htaccess` | Corrected | Added nosniff, Referrer-Policy, CSP, `AddDefaultCharset` inside `<IfModule mod_headers.c>`. **HSTS left out**: the free subdomain's HTTPS is not yet verified, and HSTS on a broken certificate would lock visitors out for a year | `4cd3415`, `src/.htaccess`; to be checked on the live host (T-31) |
+| R-02 | Add HSTS, nosniff, Referrer-Policy, CSP and charset in `.htaccess` | Corrected | Added nosniff, Referrer-Policy, CSP, `AddDefaultCharset` inside `<IfModule mod_headers.c>`. **HSTS left out**: the free subdomain's HTTPS is not yet verified, and HSTS on a broken certificate would lock visitors out for a year | `4cd3415`, `src/.htaccess`; confirmed on the live host (T-31) |
 | R-03 | Input borders `#d5dbde` are 1.4:1, below WCAG 1.4.11 (3:1) | Accepted | Measured: new `--color-input-border` gives 4.83:1 (light) and 5.16:1 (dark) | `4cd3415`, `src/css/styles.css`; T-24 |
 | R-04 | Escape closes the menu but focus drops to `<body>` | Accepted | Keyboard users lose their place (WCAG 2.4.3) | `4cd3415`, `src/js/app.js` `MobileMenu`; T-23 |
 | R-05 | Three `role="alert"` errors plus focus announce messages twice | Accepted | Focus + `aria-describedby` already announce the first error | `4cd3415`, `src/index.html` |

@@ -1,10 +1,11 @@
-URL: https:// (TODO: live InfinityFree URL)
+URL: https://24b031639.freedev.app
 Commit: v1.0 (TODO: 40-character SHA from `git rev-parse v1.0`)
 Test credentials: not required (the site has no login)
 Known limitations:
 - Contact form opens the visitor's own mail app (mailto:); nothing is sent by the site.
 - HSTS is not enabled until HTTPS on the free host is verified.
-- Tested in Chromium and Microsoft Edge on Windows 11; Firefox and real phones are still pending.
+- Tested in Chromium and Microsoft Edge on Windows 11, live site checked in Chromium; Firefox and real phones are still pending.
+- The free host shows a JavaScript bot check to clients without JavaScript (curl, link checkers); browsers pass it automatically.
 - The linked KinoTap repository still contains a development database and Django key (docs/04_testing.md, D-08).
 
 Demo path (2 minutes):

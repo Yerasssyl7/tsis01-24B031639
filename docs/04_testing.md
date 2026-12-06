@@ -1,6 +1,6 @@
 # Testing, security and quality
 
-All test runs are listed in `docs/tests.csv` (28 runs, 23 PASS, 5 FAIL). Details and raw numbers:
+All test runs are listed in `docs/tests.csv` (32 runs, 27 PASS, 5 FAIL). Details and raw numbers:
 `docs/evidence/test-run-2026-12-05.md`. Every acceptance criterion AC-01…AC-12 is covered at least once.
 
 ## Requirements traceability
@@ -10,21 +10,21 @@ Generated from `docs/requirements.csv` and `docs/tests.csv`.
 
 | AC | User story | Requirement | Design / code | Tests (result) | Final |
 | --- | --- | --- | --- | --- | --- |
-| AC-01 | US-01 | FR-03 | `app.js` LanguageSwitcher, `i18n.js` | T-01 FAIL, T-02 PASS, T-28 PASS | PASS |
+| AC-01 | US-01 | FR-03 | `app.js` LanguageSwitcher, `i18n.js` | T-01 FAIL, T-02 PASS, T-28 PASS, T-29 PASS (live) | PASS |
 | AC-02 | US-01 | FR-03 | `app.js` findTopSection | T-03 FAIL, T-04 PASS | PASS |
 | AC-03 | US-02 | FR-04 | `app.js` setLanguage (lang, title) | T-05 PASS | PASS |
 | AC-04 | US-03 | FR-05 | `index.html` #education | T-06 PASS | PASS |
 | AC-05 | US-04 | FR-08 | `index.html` #subjects | T-07 PASS | PASS |
 | AC-06 | US-04 | FR-08 | `index.html` #projects | T-08 PASS | PASS |
-| AC-07 | US-05 | FR-10 | `styles.css` mobile-first, 768 px | T-09 PASS | PASS |
-| AC-08 | US-05 | FR-10 | `app.js` MobileMenu | T-10 PASS, T-23 PASS | PASS |
+| AC-07 | US-05 | FR-10 | `styles.css` mobile-first, 768 px | T-09 PASS, T-35 PASS (live) | PASS |
+| AC-08 | US-05 | FR-10 | `app.js` MobileMenu | T-10 PASS, T-23 PASS, T-35 PASS (live) | PASS |
 | AC-09 | US-06 | FR-11 | `index.html` #contact | T-11 PASS | PASS |
 | AC-10 | US-07 | FR-13 | `app.js` ContactForm.validate | T-12 PASS, T-13 PASS, T-22 PASS | PASS |
 | AC-11 | US-07 | FR-13 | `app.js` ContactForm mailto | T-27 PASS | PASS (URL level; real mail client: T-34 pending) |
 | AC-12 | US-08 | FR-14 | `app.js` detectLanguage, localStorage | T-14 PASS, T-25 PASS | PASS |
 
-FAIL results are kept: each was fixed and retested (T-01→T-02, T-03→T-04). Checks on the deployed
-site (T-29…T-31, T-33) are listed under *Pending* and will be added after launch.
+FAIL results are kept: each was fixed and retested (T-01→T-02, T-03→T-04). The deployed site
+(https://24b031639.freedev.app) was checked on 2026-12-06: T-29, T-30, T-31, T-35. Still open: T-32…T-34.
 
 ## Automated checks
 
@@ -37,8 +37,9 @@ site (T-29…T-31, T-33) are listed under *Pending* and will be added after laun
 
 `tools/check_site.py` has no dependencies so anyone can run it; it exits with code 1 on failure.
 
-Not available offline and therefore **not run yet**: Lighthouse score (NFR-02), W3C validator, and
-any check on the live host. These are listed under *Pending*.
+Checks on the live host (T-29…T-31, T-35) were scripted in the built-in Chromium browser, because the
+free host answers `curl` and other clients without JavaScript with a bot check instead of the page.
+**Not run yet**: Lighthouse score (NFR-02) and the W3C validator. These are listed under *Pending*.
 
 ## Manual user testing
 
@@ -74,7 +75,7 @@ changed. Only a session that really happens will be written here.
   enabled until HTTPS on the host is verified (review R-02).
 - **Security headers:** `X-Content-Type-Options: nosniff`, `Referrer-Policy`, a strict
   `Content-Security-Policy` (`default-src 'self'`, `frame-ancestors 'none'`). The site has no inline
-  scripts or styles, so the CSP costs nothing. Whether the free host applies them: pending (T-31).
+  scripts or styles, so the CSP costs nothing. Confirmed on the live host: all three are sent (T-31).
 - **Input validation:** the only input is the contact form. Name required (max 100), e-mail optional
   but must look like an address, message 10–1500 characters. Errors are shown next to the field in
   the current language, with `aria-invalid` and focus. Values are only put into a `mailto:` URL with
@@ -98,9 +99,6 @@ changed. Only a session that really happens will be written here.
 
 | ID | Test | Why pending |
 | --- | --- | --- |
-| T-29 | Live site in 3 languages, Kazakh letters, 375 px on a real phone | Site not deployed yet |
-| T-30 | `http://` → `https://` redirect and `/missing-page` → 404 on the host | Needs the live host |
-| T-31 | Response headers on the host (`curl -I`) | Needs the live host |
 | T-32 | Firefox, Safari | Not installed on the test computer (Edge passed, T-28) |
 | T-33 | Lighthouse accessibility ≥ 90 (NFR-02) | Run on the live URL |
-| T-34 | Manual test with another person, including a real mail client (AC-11) | Not done yet |
+| T-34 | Manual test with another person on a real phone, including a real mail client (AC-11) | Not done yet |
