@@ -1,6 +1,6 @@
 # Design
 
-Status: draft for Checkpoint #02 (design approval).
+Status: final for v1.0. No design checkpoint was held (see `docs/08_checkpoints.md`).
 
 ## Sitemap and wireframes
 
