@@ -195,7 +195,7 @@ s.text(0.6, 4.4, 12.1, 2.4, [
     "Page jumped 48 px on language switch → section anchoring → 0 px in 9 cases",
     "375 px phone: no horizontal scroll, menu closes after a tap, 44 px buttons",
     "Contrast ≥ 6.75 : 1 for text; form errors in the current language",
-    "Live: https://24b031639.freedev.app (checked 2026-12-06). Pending: other browsers, a test with another person",
+    "Live: https://24b031639.freedev.app (checked 2026-12-06). Tested by another person on iPhone 16; desktop Firefox pending",
 ], size=16, bullets=True, space=8)
 slides.append(s)
 

@@ -39,8 +39,9 @@ feature is broken, so every claim needs a test I can point to.
 
 ## Remaining limitations
 
-- The site is tested in Chromium and Edge on Windows only; Firefox and real phones are still to do.
-- No test with another person has happened yet.
+- Tested in Chromium and Edge on Windows and on two iPhones (Chrome); desktop Firefox is still to do.
+- Only one outside person tested the site, in a short session, and reported no problems; a larger
+  test would probably find more.
 - The contact form depends on the visitor having a mail app.
 - The Gmail address in the commit history and the KinoTap secrets still need my decision and action.
 - On InfinityFree the free subdomain gets the host's own certificate (no custom SSL), and the host

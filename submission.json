@@ -16,7 +16,7 @@
   "known_limitations": [
     "Contact form opens the visitor's mail app (mailto); nothing is sent if no mail app is configured",
     "HSTS not enabled until HTTPS on the free host is verified",
-    "Tested in Chromium and Edge on Windows, live site checked in Chromium; Firefox and real phones pending",
+    "Tested in Chromium and Edge on Windows and on two iPhones (Chrome); desktop Firefox not tested",
     "Free host shows a JavaScript bot check to clients without JavaScript (curl, link checkers)",
     "Linked KinoTap repository still contains a development database and key (documented as D-08)"
   ]
