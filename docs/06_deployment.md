@@ -31,8 +31,16 @@ https://24b031639.freedev.app
 
 ## Release tag
 
-`v1.0` will be created on the commit that is deployed, after the checks below pass. The 40-character
-SHA (`git rev-parse v1.0`) goes into the MS Form.
+`v1.0` (annotated tag, created 2026-12-06 after the checks below passed) points to the merge of
+`feat/t4-implementation` into `main`:
+
+```
+d212883ca105c3774d46da61f4bd75320ab9ccdb
+```
+
+Check: `git rev-parse "v1.0^{commit}"`. (Plain `git rev-parse v1.0` prints the SHA of the tag object
+itself, not of the commit.) The `src/` folder of this commit is byte-for-byte the uploaded archive.
+Later commits on `main` only add this SHA to the documents; they do not change `src/`.
 
 ## Launch date
 
