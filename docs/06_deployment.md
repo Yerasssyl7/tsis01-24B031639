@@ -35,6 +35,12 @@ https://24b031639.freedev.app
 cannot contain the SHA of its own commit, so the 40-character SHA is written to
 `submission/04_Demo.txt` in the next commit and into the MS Form.
 
+v1.0 commit:
+
+```
+fed5147e04965fcd7befa28304660e2aeed46e0d
+```
+
 Check: `git rev-parse "v1.0^{commit}"`. (Plain `git rev-parse v1.0` prints the SHA of the tag object,
 not of the commit.) The `src/` folder of the tagged commit is byte-for-byte the uploaded archive.
 Commits after the tag only record the SHA; they do not change `src/`.
