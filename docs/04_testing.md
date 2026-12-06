@@ -1,6 +1,6 @@
 # Testing, security and quality
 
-All test runs are listed in `docs/tests.csv` (32 runs, 27 PASS, 5 FAIL). Details and raw numbers:
+All test runs are listed in `docs/tests.csv` (33 runs, 28 PASS, 5 FAIL). Details and raw numbers:
 `docs/evidence/test-run-2026-12-05.md`. Every acceptance criterion AC-01…AC-12 is covered at least once.
 
 ## Requirements traceability
@@ -24,7 +24,7 @@ Generated from `docs/requirements.csv` and `docs/tests.csv`.
 | AC-12 | US-08 | FR-14 | `app.js` detectLanguage, localStorage | T-14 PASS, T-25 PASS | PASS |
 
 FAIL results are kept: each was fixed and retested (T-01→T-02, T-03→T-04). The deployed site
-(https://24b031639.freedev.app) was checked on 2026-12-06: T-29, T-30, T-31, T-35. Still open: T-32…T-34.
+(https://24b031639.freedev.app) was checked on 2026-12-06: T-29, T-30, T-31, T-33, T-35. Still open: T-32, T-34.
 
 ## Automated checks
 
@@ -39,7 +39,8 @@ FAIL results are kept: each was fixed and retested (T-01→T-02, T-03→T-04). T
 
 Checks on the live host (T-29…T-31, T-35) were scripted in the built-in Chromium browser, because the
 free host answers `curl` and other clients without JavaScript with a bot check instead of the page.
-**Not run yet**: Lighthouse score (NFR-02) and the W3C validator. These are listed under *Pending*.
+Lighthouse ran through PageSpeed Insights on the live URL (T-33, mobile: performance 99, accessibility 100,
+best practices 100, SEO 100). **Not run yet**: the W3C validator. These are listed under *Pending*.
 
 ## Manual user testing
 
@@ -100,5 +101,4 @@ changed. Only a session that really happens will be written here.
 | ID | Test | Why pending |
 | --- | --- | --- |
 | T-32 | Firefox, Safari | Not installed on the test computer (Edge passed, T-28) |
-| T-33 | Lighthouse accessibility ≥ 90 (NFR-02) | Run on the live URL |
 | T-34 | Manual test with another person on a real phone, including a real mail client (AC-11) | Not done yet |

@@ -55,7 +55,7 @@ Live screenshots: `docs/evidence/live-desktop-kk.jpg`, `docs/evidence/live-mobil
 | Security headers applied | `fetch()` in the page | PASS: CSP, nosniff, Referrer-Policy, UTF-8 (T-31) |
 | kk / ru / en, Kazakh letters correct | switch languages | PASS (T-29) |
 | 375 px, no horizontal scroll, menu works | browser viewport 375×812 | PASS (T-35); real phone: _pending_ (T-34) |
-| Lighthouse accessibility ≥ 90 | Chrome DevTools / PageSpeed Insights | _pending_ (T-33) |
+| Lighthouse accessibility ≥ 90 | PageSpeed Insights, mobile | PASS: performance 99, accessibility 100, best practices 100, SEO 100 (T-33) |
 
 ## Hosting limitations
 
